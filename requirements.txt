@@ -1,0 +1,6 @@
+pillow>=10.0
+requests>=2.31
+pyyaml>=6.0
+# tesseract must be installed separately (OS package):
+#   macOS:  brew install tesseract
+#   Ubuntu: sudo apt install tesseract-ocr

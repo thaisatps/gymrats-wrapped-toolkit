@@ -1,0 +1,41 @@
+# Wrapped from Prints — example config
+# Copy to config.yaml and edit.
+
+year: 2026
+
+# Where the screenshots live (one subfolder per person)
+prints_dir: ./prints
+
+# Where intermediate JSON + the brief are written
+out_dir: ./data
+
+# People: folder name -> display name / aliases (aliases help matching names in screenshots)
+people:
+  - folder: "Alice"
+    name: "Alice"
+    aliases: ["Alicia", "A."]
+  - folder: "Bob"
+    name: "Bob"
+    aliases: ["Bobby"]
+
+# Official yearly totals per person (from the app's ranking screen).
+# Used to calibrate monthly counts. Leave empty to skip calibration.
+official_totals:
+  Alice: 166
+  Bob: 248
+
+# Vision model. Any OpenAI-compatible chat completions endpoint:
+#   OpenAI:    https://api.openai.com/v1        (model: gpt-4o-mini)
+#   OpenRouter:https://openrouter.ai/api/v1     (model: any vision model)
+#   Ollama:    http://localhost:11434/v1        (model: llava)
+# Anthropic is also supported: set provider: anthropic
+vision:
+  provider: openai              # openai | anthropic
+  base_url: https://api.openai.com/v1
+  model: gpt-4o-mini
+  api_key_env: VISION_API_KEY   # environment variable holding the key
+  max_workers: 6
+  image_scale: 0.6              # downscale before sending (cheaper, still readable)
+
+# December: only the first N days had happened when the brief was produced
+december_days: 5

@@ -1,0 +1,7 @@
+data/
+prints/
+config.yaml
+.env
+__pycache__/
+*.pyc
+_tmp_crop.jpg
